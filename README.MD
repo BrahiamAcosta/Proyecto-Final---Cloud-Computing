@@ -4,7 +4,7 @@ Proyecto final de **Cloud Computing** (Universidad de Antioquia, 2026).
 
 Marginalia es una aplicación web donde el usuario registra los libros que ha leído, edita su información, agrega notas de lectura y marca sus favoritos. Los libros se muestran como un estante con los lomos de pie.
 
-- **Aplicación publicada:** `https://https://d2o50gymu1yek5.cloudfront.net/`
+- **Aplicación publicada:** `https://d2o50gymu1yek5.cloudfront.net/`
 - **Video demostrativo:** `https://drive.google.com/file/d/1yb6BXMVT1aCKXcMZ1xyF7OfN0H_WRuwa/view?usp=drive_link`
 - **Integrantes:** `Juan Andrés Rivera`, `Brahiam Acosta Bedoya`, `Kevin Estrada del Valle`
 
