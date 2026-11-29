@@ -1,0 +1,50 @@
+/* Paleta y tipografía. pared fría, madera de estante y un verde de tinta */
+:root {
+  --pared: #e8edef;
+  --pared-clara: #f4f7f8;
+  --madera: #6f5238;
+  --madera-clara: #8d6c4d;
+
+  --tinta: #1c2733;
+  --tinta-suave: #55616e;
+  --linea: #c9d2d8;
+
+  --acento: #0f7b6c;
+  --acento-oscuro: #0a5c51;
+  --dorado: #c9971c;
+  --dorado-texto: #8a6200;
+  --error: #a12b2b;
+
+  --f-lectura: "Literata", Georgia, "Times New Roman", serif;
+  --f-interfaz:
+    "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radio: 6px;
+  --ancho-contenido: 1080px;
+}
+
+/* Un tono por libro: lo usan el lomo del estante y la portada del detalle */
+[data-tono="0"] {
+  --color: #274c77;
+}
+[data-tono="1"] {
+  --color: #6b2d5c;
+}
+[data-tono="2"] {
+  --color: #2f6f5e;
+}
+[data-tono="3"] {
+  --color: #7a2e3a;
+}
+[data-tono="4"] {
+  --color: #3a3f58;
+}
+[data-tono="5"] {
+  --color: #4f6f78;
+}
+[data-tono="6"] {
+  --color: #7f6f1f;
+}
+[data-tono="7"] {
+  --color: #5a4a8a;
+}

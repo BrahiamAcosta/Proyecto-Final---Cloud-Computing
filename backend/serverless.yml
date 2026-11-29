@@ -1,0 +1,191 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: cloud202602
+# "app" enables Serverless Framework Dashboard features and sharing them with other Services.
+app: biblioteca
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: biblioteca-lectura
+
+provider:
+  name: aws
+  runtime: nodejs24.x
+  architecture: arm64
+  region: us-east-1
+  stage: ${opt:stage, 'dev'}
+  memorySize: 256
+  timeout: 10
+  environment:
+    LIBROS_TABLE: ${self:service}-libros-${sls:stage}
+
+  httpApi:
+    cors:
+      allowedOrigins:
+        - "https://d2o50gymu1yek5.cloudfront.net" # Url del CloudFront
+      allowedMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+      allowedHeaders:
+        - Content-Type
+
+  # Menor privilegio
+  iam:
+    role:
+      mode: perFunction
+
+functions:
+  listarLibros:
+    handler: handler.listarLibros
+    iam:
+      role:
+        statements:
+          - Effect: Allow
+            Action:
+              - dynamodb:Scan
+            Resource:
+              - Fn::GetAtt: [LibrosTable, Arn]
+    events:
+      - httpApi:
+          path: /libros
+          method: get
+
+  obtenerLibro:
+    handler: handler.obtenerLibro
+    iam:
+      role:
+        statements:
+          - Effect: Allow
+            Action:
+              - dynamodb:GetItem
+            Resource:
+              - Fn::GetAtt: [LibrosTable, Arn]
+    events:
+      - httpApi:
+          path: /libros/{id}
+          method: get
+
+  crearLibro:
+    handler: handler.crearLibro
+    iam:
+      role:
+        statements:
+          - Effect: Allow
+            Action:
+              - dynamodb:PutItem
+            Resource:
+              - Fn::GetAtt: [LibrosTable, Arn]
+    events:
+      - httpApi:
+          path: /libros
+          method: post
+
+  actualizarLibro:
+    handler: handler.actualizarLibro
+    iam:
+      role:
+        statements:
+          - Effect: Allow
+            Action:
+              - dynamodb:GetItem
+              - dynamodb:PutItem
+            Resource:
+              - Fn::GetAtt: [LibrosTable, Arn]
+    events:
+      - httpApi:
+          path: /libros/{id}
+          method: put
+
+  marcarFavorito:
+    handler: handler.marcarFavorito
+    iam:
+      role:
+        statements:
+          - Effect: Allow
+            Action:
+              - dynamodb:UpdateItem
+            Resource:
+              - Fn::GetAtt: [LibrosTable, Arn]
+    events:
+      - httpApi:
+          path: /libros/{id}/favorito
+          method: patch
+
+  eliminarLibro:
+    handler: handler.eliminarLibro
+    iam:
+      role:
+        statements:
+          - Effect: Allow
+            Action:
+              - dynamodb:DeleteItem
+            Resource:
+              - Fn::GetAtt: [LibrosTable, Arn]
+    events:
+      - httpApi:
+          path: /libros/{id}
+          method: delete
+
+  agregarNota:
+    handler: handler.agregarNota
+    iam:
+      role:
+        statements:
+          - Effect: Allow
+            Action:
+              - dynamodb:UpdateItem
+            Resource:
+              - Fn::GetAtt: [LibrosTable, Arn]
+    events:
+      - httpApi:
+          path: /libros/{id}/notas
+          method: post
+
+  editarNota:
+    handler: handler.editarNota
+    iam:
+      role:
+        statements:
+          - Effect: Allow
+            Action:
+              - dynamodb:GetItem
+              - dynamodb:UpdateItem
+            Resource:
+              - Fn::GetAtt: [LibrosTable, Arn]
+    events:
+      - httpApi:
+          path: /libros/{id}/notas/{notaId}
+          method: put
+
+  eliminarNota:
+    handler: handler.eliminarNota
+    iam:
+      role:
+        statements:
+          - Effect: Allow
+            Action:
+              - dynamodb:GetItem
+              - dynamodb:UpdateItem
+            Resource:
+              - Fn::GetAtt: [LibrosTable, Arn]
+    events:
+      - httpApi:
+          path: /libros/{id}/notas/{notaId}
+          method: delete
+
+resources:
+  Resources:
+    LibrosTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.LIBROS_TABLE}
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
+
+plugins:
+  - serverless-offline

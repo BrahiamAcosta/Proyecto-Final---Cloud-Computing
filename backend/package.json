@@ -1,0 +1,17 @@
+{
+  "name": "biblioteca-cloud-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend serverless de la biblioteca de lectura (Lambda + API Gateway + DynamoDB)",
+  "scripts": {
+    "deploy": "serverless deploy",
+    "offline": "serverless offline"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1141.0",
+    "@aws-sdk/lib-dynamodb": "^3.1141.0"
+  },
+  "devDependencies": {
+    "serverless-offline": "^14.0.0"
+  }
+}

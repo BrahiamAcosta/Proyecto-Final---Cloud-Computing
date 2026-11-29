@@ -1,0 +1,51 @@
+/* ---- biblioteca ---- */
+.biblioteca__encabezado { margin-bottom: 1.5rem; }
+.biblioteca__resumen { min-height: 1.5rem; margin: 0.5rem 0 0; color: var(--tinta-suave); }
+
+/* ---- detalle del libro ---- */
+.volver { display: inline-block; margin-bottom: 1.5rem; }
+
+.detalle {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.detalle__autor {
+  margin: 0.5rem 0 0;
+  font-family: var(--f-lectura);
+  font-size: 1.25rem;
+  color: var(--tinta-suave);
+}
+.datos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1.5rem;
+  margin: 1.5rem 0;
+}
+.datos dt { color: var(--tinta-suave); }
+.datos dd { margin: 0; }
+.detalle__acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.notas {
+  max-width: 720px;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--linea);
+}
+.notas h2 { margin-bottom: 1.5rem; }
+
+/* ---- formulario ---- */
+.pagina-formulario h1 { margin-bottom: 1.5rem; }
+.formulario { display: grid; gap: 1.25rem; max-width: 640px; }
+.formulario__fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+}
+.formulario__acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+@media (max-width: 700px) {
+  .detalle { grid-template-columns: 1fr; gap: 1.5rem; }
+  .portada { width: 160px; }
+}

@@ -1,0 +1,107 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pared);
+  color: var(--tinta);
+  font-family: var(--f-interfaz);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: var(--f-lectura);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; }
+
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.contenedor {
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+}
+.principal { padding-block: 2.5rem 4rem; }
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- botones ---- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.1rem;
+  border: 2px solid transparent;
+  border-radius: var(--radio);
+  font-family: var(--f-interfaz);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.boton:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.boton--primario { background: var(--acento); border-color: var(--acento); color: #fff; }
+.boton--primario:hover:not(:disabled) { background: var(--acento-oscuro); border-color: var(--acento-oscuro); }
+
+.boton--secundario { background: transparent; border-color: var(--tinta); color: var(--tinta); }
+.boton--secundario:hover:not(:disabled) { background: rgba(28, 39, 51, 0.08); }
+
+.boton--peligro { background: transparent; border-color: var(--error); color: var(--error); }
+.boton--peligro:hover:not(:disabled) { background: rgba(161, 43, 43, 0.08); }
+
+.boton--activo { border-color: var(--dorado-texto); background: rgba(201, 151, 28, 0.16); }
+
+.enlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--acento-oscuro);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.enlace--peligro { color: var(--error); }
+
+/* ---- campos ---- */
+.campo {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 2px solid var(--linea);
+  border-radius: var(--radio);
+  background: #fff;
+  color: var(--tinta);
+}
+.campo:focus-visible { border-color: var(--acento); outline-offset: 1px; }
+textarea.campo { resize: vertical; font-family: var(--f-lectura); line-height: 1.6; }
+
+.campo__etiqueta {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---- mensajes ---- */
+.mensaje { margin: 1rem 0; color: var(--tinta-suave); }
+.mensaje--error { color: var(--error); font-weight: 500; }
+
+.vacio { color: var(--tinta-suave); }
+.vacio p { margin: 0 0 1rem; }

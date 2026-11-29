@@ -1,0 +1,169 @@
+/* ---- cabecera ---- */
+.cabecera { background: var(--pared-clara); border-bottom: 1px solid var(--linea); }
+.cabecera__interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+.cabecera__marca {
+  font-family: var(--f-lectura);
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---- búsqueda y filtro ---- */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.barra__busqueda { flex: 1 1 260px; max-width: 460px; }
+
+.segmentos {
+  display: inline-flex;
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+.segmentos__opcion {
+  padding: 0.6rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font-weight: 500;
+  cursor: pointer;
+}
+.segmentos__opcion[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.segmentos__opcion:focus-visible { outline-offset: -4px; }
+
+/* ---- estante: cada fila tiene una altura fija con su tabla de madera ---- */
+.estante {
+  --fila: 270px;
+  --tabla: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--fila) - var(--tabla)),
+    var(--madera) calc(var(--fila) - var(--tabla)) calc(var(--fila) - var(--tabla) + 3px),
+    var(--madera-clara) calc(var(--fila) - var(--tabla) + 3px) var(--fila)
+  );
+  background-size: 100% var(--fila);
+  background-repeat: repeat-y;
+}
+.estante__casilla {
+  display: flex;
+  align-items: flex-end;
+  height: var(--fila);
+  padding-bottom: var(--tabla);
+  margin-right: 4px;
+}
+
+.lomo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ancho);
+  height: var(--alto);
+  padding: 0.9rem 0.25rem;
+  overflow: hidden;
+  background: var(--color);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.14), inset -4px 0 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s;
+}
+.lomo:hover, .lomo:focus-visible { transform: translateY(-10px); }
+.lomo__titulo {
+  max-height: 100%;
+  overflow: hidden;
+  font-family: var(--f-lectura);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.lomo__cinta {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  width: 10px;
+  height: 26px;
+  background: var(--dorado);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+/* ---- portada del detalle ---- */
+.portada {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(220px, 100%);
+  aspect-ratio: 2 / 3;
+  padding: 1.25rem 1rem 1.25rem 1.4rem;
+  background: var(--color);
+  color: #fff;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: inset 8px 0 0 rgba(0, 0, 0, 0.22);
+}
+.portada__titulo { font-family: var(--f-lectura); font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
+.portada__autor { font-size: 0.9rem; opacity: 0.92; }
+
+/* ---- calificación ---- */
+.calificacion { color: var(--dorado-texto); font-size: 1.15rem; letter-spacing: 0.08em; }
+.calificacion--vacia { color: var(--tinta-suave); font-size: 1rem; letter-spacing: 0; }
+
+.estrellas { display: flex; gap: 0.1rem; }
+.estrellas__boton {
+  padding: 0.1rem 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--dorado-texto);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---- notas de lectura: se leen como anotaciones al margen ---- */
+.notas__lista { list-style: none; margin: 0 0 2rem; padding: 0; }
+.nota {
+  margin-bottom: 1.5rem;
+  padding: 0.25rem 0 0.25rem 1.1rem;
+  border-left: 3px solid var(--acento);
+}
+.nota__texto {
+  margin: 0 0 0.4rem;
+  max-width: 68ch;
+  font-family: var(--f-lectura);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.nota__pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: baseline;
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+.nota__edicion { display: grid; gap: 0.75rem; }
+.nota__acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.nota-form { display: grid; gap: 0.75rem; max-width: 68ch; }
+.nota-form .boton { justify-self: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lomo, .boton { transition: none; }
+}
